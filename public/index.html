@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <title>CineHub — Movies to discover</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">▶</span> CINE<span>HUB</span></a>
+  <nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#series">TV Series</a></nav>
+  <div class="top-actions"><input id="search" class="search" placeholder="Search movies..."><button id="admin-open" class="outline">Admin</button></div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy"><div class="eyebrow">YOUR MOVIE DISCOVERY HUB</div>
+      <h1>Find your next<br><em>great story.</em></h1>
+      <p>Discover films, explore genres and find places to watch from authorized free movie libraries.</p>
+      <a class="primary" href="#movies">Explore movies <span>→</span></a>
+    </div><div class="hero-art"><div class="poster-stack"><div class="poster poster-back">CINEMA<br><small>CLASSICS</small></div><div class="poster poster-front"><span>▶</span><small>FEATURED COLLECTION</small></div></div></div>
+  </section>
+  <section class="section" id="movies">
+    <div class="section-head"><div><div class="eyebrow">CURATED FOR YOU</div><h2>Latest discoveries</h2></div>
+      <select id="genre"><option>All</option><option>Action</option><option>Comedy</option><option>Drama</option><option>Horror</option><option>Romance</option><option>Documentary</option><option>Animation</option></select>
+    </div>
+    <div id="movie-grid" class="movie-grid"><div class="empty">Connect your Supabase database to load the movie catalogue.</div></div>
+  </section>
+  <section class="section info" id="series"><div><div class="eyebrow">WATCH RESPONSIBLY</div><h2>Good films.<br>Clear sources.</h2></div><p>CineHub helps you discover movie information and authorized viewing destinations. Imported titles are held for admin review before appearing publicly.</p></section>
+</main>
+<footer><a class="brand" href="#">CINE<span>HUB</span></a><span>© <span id="year"></span> CineHub. Discover responsibly.</span></footer>
+
+<div id="detail-modal" class="modal"><div class="modal-card"><button class="close" data-close="detail-modal">×</button><div id="detail-content"></div></div></div>
+<div id="admin-modal" class="modal"><div class="modal-card admin-card"><button class="close" data-close="admin-modal">×</button>
+  <div id="login-view"><div class="eyebrow">CONTROL CENTRE</div><h2>Admin sign in</h2><p class="muted">Sign in with the administrator account configured in Supabase.</p>
+    <input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><button id="login" class="primary full">Sign in</button><div id="login-error" class="error"></div>
+  </div>
+  <div id="dashboard" hidden><div class="dash-head"><div><div class="eyebrow">CONTROL CENTRE</div><h2>Admin dashboard</h2></div><button id="logout" class="outline">Sign out</button></div>
+    <div class="stats"><div><b id="total-count">0</b><span>Total titles</span></div><div><b id="pending-count">0</b><span>Drafts to review</span></div></div>
+    <div class="admin-actions"><button id="import" class="primary">↻ Import candidates</button><button id="add-movie" class="outline">+ Add movie</button></div>
+    <p class="muted small">Imports run daily when AUTO_IMPORT=true. New entries remain drafts until you verify rights and publish them.</p>
+    <div id="import-result" class="muted small"></div><div id="admin-list" class="admin-list"></div>
+    <form id="movie-form" hidden><h3>Add / edit title</h3><input type="hidden" id="movie-id">
+      <input id="m-title" placeholder="Movie title" required><textarea id="m-description" placeholder="Description"></textarea>
+      <input id="m-poster" placeholder="Poster image URL"><input id="m-watch" placeholder="Authorized watch URL">
+      <input id="m-trailer" placeholder="Trailer URL"><input id="m-year" type="number" placeholder="Release year">
+      <input id="m-genres" placeholder="Genres separated by commas">
+      <select id="m-type"><option value="movie">Movie</option><option value="series">TV Series</option></select>
+      <div class="form-actions"><button type="submit" class="primary">Save draft</button><button type="button" id="cancel-form" class="outline">Cancel</button></div>
+    </form>
+  </div>
+</div></div>
+<script src="/app.js"></script>
+</body></html>
